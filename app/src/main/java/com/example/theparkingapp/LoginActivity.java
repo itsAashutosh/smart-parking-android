@@ -20,8 +20,7 @@ public class LoginActivity extends AppCompatActivity {
     private Button btLogin;
     private Button btSignup;
 
-    private EditText etEmail;
-    private EditText etPassword;
+    private android.widget.ProgressBar pbLoading;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +35,7 @@ public class LoginActivity extends AppCompatActivity {
         etPassword = findViewById(R.id.etPassword);
         btLogin = findViewById(R.id.btLogin);
         btSignup = findViewById(R.id.btRegister);
+        pbLoading = findViewById(R.id.pbLoading);
 
         // Retrieve the username and password from the edit text fields and pass it to loginUser
         btLogin.setOnClickListener(new View.OnClickListener() {
@@ -66,12 +66,20 @@ public class LoginActivity extends AppCompatActivity {
      */
     private void loginUser(String username, String password){
         Log.i(TAG, "Attempting to login user " + username + " with password as "+ password);
+        pbLoading.setVisibility(View.VISIBLE);
+        btLogin.setEnabled(false);
+        btSignup.setEnabled(false);
+        
         ParseUser.logInInBackground(username, password, new LogInCallback() {
             @Override
             public void done(ParseUser user, ParseException e) {
+                pbLoading.setVisibility(View.INVISIBLE);
+                btLogin.setEnabled(true);
+                btSignup.setEnabled(true);
+                
                 if (e != null){
                     Log.e(TAG, "Issue with login\n", e);
-                    Toast.makeText(LoginActivity.this, "Unsuccessful Login", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(LoginActivity.this, "Unsuccessful Login: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                     return;
                 }
                 Toast.makeText(LoginActivity.this, "Success", Toast.LENGTH_SHORT).show();

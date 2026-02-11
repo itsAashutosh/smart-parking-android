@@ -17,9 +17,7 @@ public class Registration extends AppCompatActivity {
     private Button btLogin;
     private Button btSignup;
 
-    private EditText etEmail;
-    private EditText etPassword;
-    private EditText etName;
+    private android.widget.ProgressBar pbLoading;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,6 +28,7 @@ public class Registration extends AppCompatActivity {
         etName = findViewById(R.id.etUserName);
         etPassword = findViewById(R.id.etPassword);
         btSignup = findViewById(R.id.btRegister);
+        pbLoading = findViewById(R.id.pbLoading);
 
         btSignup.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -60,17 +59,23 @@ public class Registration extends AppCompatActivity {
         newUser.setPassword(password);
         newUser.setEmail(email);
 
+        pbLoading.setVisibility(View.VISIBLE);
+        btSignup.setEnabled(false);
+
         // Invoke sign-up in the Background
         newUser.signUpInBackground(new SignUpCallback() {
             @Override
             public void done(ParseException e) {
+                pbLoading.setVisibility(View.INVISIBLE);
+                btSignup.setEnabled(true);
+                
                 if (e == null){
                     Toast.makeText(Registration.this, "Successful Registration", Toast.LENGTH_SHORT).show();
                     Intent selection = new Intent(Registration.this, SelectionActivity.class);
                     startActivity(selection);
                     finish();
                 }else{
-                    Toast.makeText(Registration.this, "Registration Unsuccessful", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Registration.this, "Registration Unsuccessful: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 }
             }
         });

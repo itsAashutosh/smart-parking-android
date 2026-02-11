@@ -1,18 +1,23 @@
-*.iml
+# Gradle
 .gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+build/
+app/build/
+
+# Local config
 local.properties
-/app/src/main/res/values/secrets.xml
-/secure.properties
-/Presentation/
+
+# Android Studio
+.idea/
+*.iml
+
+# OS
+.DS_Store
+
+# Generated files
+captures/
+.externalNativeBuild/
+.cxx/
+
+# APKs
+*.apk
+*.aab

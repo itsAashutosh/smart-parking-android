@@ -102,6 +102,7 @@ public class SelectionActivity extends AppCompatActivity {
         query.include(ParkingLot.KEY_LOT_NAME);
         query.setLimit(10);
         query.addAscendingOrder(CREATED_AT);
+        query.setCachePolicy(ParseQuery.CachePolicy.CACHE_THEN_NETWORK);
         query.findInBackground(new FindCallback<ParkingLot>() {
             @Override
             public void done(List<ParkingLot> parkingLot, ParseException e) {

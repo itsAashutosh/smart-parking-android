@@ -17,7 +17,3 @@ Java, Android SDK, Gradle
 Open in Android Studio → Sync Gradle → Run
 EOF
 
-# Commit and push
-git add README.md
-git commit -m "Add README"
-git push
